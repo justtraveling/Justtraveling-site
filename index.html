@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@_justtraveling_ | Création de contenu hôtels, restaurants et activités</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfaf6;--ink:#6b5448;--card:#f6efe7;--sun:#fbe3a2;--sea:#8a9472;color-scheme:light}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05}
+h1{font-size:clamp(2.6rem,8vw,5rem)}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:1.5rem}
+section,nav,footer{max-width:1000px;margin:auto;padding:3rem 1.25rem}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:1.25rem}
+a{color:inherit}
+.btn{display:inline-block;background:var(--sun);color:#5a4438;font-weight:600;padding:.8rem 1.4rem;border-radius:6px;text-decoration:none;margin-top:1.5rem}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2.5rem}
+.ph{aspect-ratio:9/16;border-radius:6px;background:linear-gradient(160deg,#d8c3ae,#a88b76) center/cover;color:#fff;display:flex;align-items:flex-end;padding:.75rem;font-weight:600;font-size:.9rem;text-shadow:0 1px 6px #4a352a}
+.frames .ph:nth-child(2){transform:translateY(-1rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.offers div{background:var(--card);padding:1.5rem;border-radius:6px}
+h3{color:var(--sea);margin-bottom:.5rem}
+p{max-width:60ch}
+footer{text-align:center}
+article{background:var(--card);border-radius:6px;padding:1.5rem;margin:1.5rem 0}
+.row{display:flex;gap:.75rem;overflow-x:auto;margin-top:1rem;align-items:flex-start}.row>*{flex:none;height:340px;border-radius:6px}.row img{width:auto}
+video{background:#e8d9c8;object-fit:cover}video.v{aspect-ratio:9/16}video.l{aspect-ratio:16/9}
+ol{padding-left:1.2rem}li{margin-bottom:.8rem}
+h2{font-weight:600}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.5rem}
+.tabs button{font:inherit;font-weight:600;padding:.6rem 1.2rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel[hidden]{display:none}
+a.cat{text-decoration:none}
+#travaux{scroll-margin-top:1rem}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);align-items:center;padding-block:.8rem}
+.navbtn{background:var(--sun);color:#5a4438;font-weight:600;padding:.4rem 1rem;border-radius:6px;text-decoration:none}
+html{scroll-padding-top:4.5rem}
+.lang svg{display:block;border-radius:2px}
+.lang{display:inline-flex;align-items:center;font:inherit;font-weight:600;padding:.35rem .7rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.hero{min-height:80svh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(0deg,rgba(67,48,42,.8),rgba(67,48,42,.2) 65%),url(hotel-2.jpg) center/cover}
+.hero>div{max-width:1000px;width:100%;margin:auto;padding:2rem 1.25rem 3rem}
+.hero h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .kicker{font-weight:600;font-size:1.15rem;letter-spacing:.03em}
+.hero .tags{font-size:1.2rem;margin-top:.8rem;letter-spacing:.04em}
+.big{font-size:clamp(2.2rem,6vw,3.6rem)}
+@media(max-width:700px){.hero{background-image:linear-gradient(0deg,rgba(67,48,42,.8),rgba(67,48,42,.2) 65%),url(hotel-1.jpg)}}
+.cats{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin-top:2rem}
+.cat{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding-bottom:.2rem;border-bottom:1px solid var(--sea)}
+.cat::after{content:" →";opacity:.6}
+.contact{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-top:1.5rem}
+.contact a{min-width:16rem;text-align:center;text-decoration:none;font-weight:600;padding:.75rem 1.4rem;border:1px solid var(--ink);border-radius:6px;color:var(--ink)}
+.contact a:hover{background:var(--sun);border-color:var(--sun)}
+.about{display:grid;gap:1.5rem;align-items:center}
+@media(min-width:700px){.about{grid-template-columns:1fr 1fr}}
+.me{margin:0}
+.pic{aspect-ratio:4/3;background:linear-gradient(160deg,#e8d9c8,#b59c85);border-radius:6px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:60% center;display:block}
+.me figcaption{font-size:.9rem;margin-top:.5rem;opacity:.8}
+.mailline{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;font-size:.95rem;margin:-.2rem 0 0}
+#mailtxt{user-select:all}
+#copy{font:inherit;font-size:.85rem;font-weight:600;padding:.25rem .7rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.hero h1{font-size:clamp(3.4rem,14vw,7rem);line-height:.95}
+.hero .sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.3rem,4.8vw,2rem);margin-top:1rem}
+.hero .tags{font-size:1rem;margin-top:.5rem;opacity:.95}
+.hero h1{font-style:italic;font-weight:300;letter-spacing:.01em}
+.about h3{font-style:italic;font-weight:300;font-size:clamp(2rem,6vw,2.8rem);color:var(--ink);letter-spacing:.01em;margin-bottom:.8rem}
+body{font:300 1.08rem/1.85 Jost,system-ui,sans-serif;letter-spacing:.02em}
+h2,h3{font-weight:300;font-style:italic;letter-spacing:.01em}
+h2{font-size:clamp(2rem,6vw,3.2rem)}
+article h3{color:var(--ink)}
+strong{font-weight:500}
+.btn,.tabs button,.navbtn,.lang,.contact a,#copy{font-weight:400}
+.hero .sub{font-style:italic;font-weight:300}
+.cat{font-weight:400}
+h2.mix{font-style:normal;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1}
+h2.mix em{font-style:italic}
+.lead{font-size:1.25rem;line-height:1.8;max-width:34em}
+.kinds{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:2rem;font-size:.95rem;letter-spacing:.08em;opacity:.85}
+#offres{padding-bottom:.5rem}
+#steps{padding-top:1rem}
+/* zones visuelles */
+section,footer{max-width:none;margin:0;padding-inline:max(1.25rem,calc((100% - 1000px)/2))}
+#travaux{background:#eadccb;padding-block:4rem}
+#travaux article{background:rgba(255,255,255,.5)}
+#offres,#steps{background:#fffdfa}
+#offres{padding-top:4rem}
+#steps{padding-bottom:4.5rem}
+.hint{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:.8rem}
+.cta{display:inline-flex;align-items:center;gap:1rem;margin-top:2rem;background:#3b2a22;color:#f3e9dc;padding:.95rem 1.5rem;border-radius:6px;text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.cta::after{content:"→"}
+footer{background:#3b2a22;color:#f3e9dc;text-align:left;padding-block:4.5rem 2rem}
+footer h2{color:#f3e9dc}
+.contact{align-items:stretch;max-width:34rem;margin-top:2rem}
+.contact a{display:flex;justify-content:space-between;text-align:left;background:#f1e6d8;color:#3b2a22;border:none;letter-spacing:.06em}
+.contact a::after{content:"→"}
+.contact a:hover{background:#fff}
+.mailline{justify-content:flex-start;color:#f3e9dc}
+#copy{color:#f3e9dc;border-color:#f3e9dc}
+.legal{margin-top:3.5rem;font-size:.8rem;letter-spacing:.08em;opacity:.7}
+.legal a{color:inherit}
+.kinds span+span::before{content:"•";margin-right:1rem}
+</style>
+</head>
+<body>
+<nav id="top"><strong>@_justtraveling_</strong><span><a href="#travaux" data-en="My work">Mon travail</a> &nbsp; <a href="#offres" data-en="My services">Mes offres</a> &nbsp; <button class="lang" id="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 60 30" width="28" height="14" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button> &nbsp; <a class="navbtn" href="#contact">Contact</a></span></nav>
+
+<header class="hero">
+<div>
+<h1>Just Traveling</h1>
+<p class="sub" data-en="UGC content creation">Création de contenu UGC</p>
+<p class="tags" data-en="Hotel • Restaurant • Activity">Hôtel • Restaurant • Activité</p>
+</div>
+</header>
+
+
+<section>
+<h2 class="big" data-en="Your places, in the spotlight. ☀️">Vos lieux, mis en lumière. ☀️</h2>
+<p data-en="Videos and photos for hotels, restaurants and activities. I showcase spaces and details, as close as possible to what your customers will experience.">Vidéos et photos pour les hôtels, restaurants et activités. Je mets en valeur les espaces et les détails, au plus près de ce que vivra votre clientèle.</p>
+<p class="cats"><a class="cat" href="#hotels" data-en="Hotels">Hôtels</a><a class="cat" href="#restaurants" data-en="Restaurants">Restaurants</a><a class="cat" href="#activites" data-en="Activities">Activités</a></p>
+</section>
+
+<section>
+<div class="about">
+<figure class="me"><div class="pic"><img src="nous.jpg" alt="Alice et François" data-alt-en="Alice and François" onerror="this.remove()"></div></figure>
+<div><h3 data-en="Alice and François">Alice et François</h3>
+<p data-en="We are a couple of travellers, and travel sets the rhythm of our lives.">Nous sommes un couple de voyageurs, et le voyage rythme notre vie.</p>
+<p data-en="My photos and videos reflect what we embody: simplicity, lightness and an eye for detail.">Mes photos et vidéos sont à l’image de ce que nous incarnons : la simplicité, la légèreté et le sens du détail.</p>
+<p data-en="I have always been passionate about photography. François, my partner, is my model: he brings my staging to life and completes the showcasing of my imagination.">Je suis très attachée à la photo depuis toujours. François, mon compagnon, est mon modèle : il donne vie à mes mises en scène et complète la mise en valeur de mon imaginaire.</p></div>
+</div>
+</section>
+
+<section id="travaux">
+<h2 data-en="My work">Mon travail</h2>
+<div class="tabs" role="tablist"><button role="tab" id="tab-hotels" data-tab="hotels" aria-controls="hotels" aria-selected="true" data-en="Hotels">Hôtels</button><button role="tab" id="tab-restaurants" data-tab="restaurants" aria-controls="restaurants" aria-selected="false">Restaurants</button><button role="tab" id="tab-activites" data-tab="activites" aria-controls="activites" aria-selected="false" data-en="Activities">Activités</button></div>
+<div class="panel" id="hotels" role="tabpanel" aria-labelledby="tab-hotels"><p data-en="Rooms, pool, evening light: what makes people want to book.">Chambres, piscine, lumière du soir : ce qui donne envie de réserver.</p><article>
+<h3 data-en="A hotel facing the bay">Un hôtel face à la baie</h3>
+<p data-en="Ha Long Bay, Vietnam">Baie d’Ha Long, Vietnam</p>
+<p data-en="<strong>Personal project:</strong> content created for practice, not a collaboration.<br><strong>What I created:</strong> 1 video and 6 photos."><strong>Projet personnel :</strong> contenu réalisé pour m’entraîner, sans collaboration.<br><strong>Ce que j’ai créé :</strong> 1 vidéo et 6 photos.</p>
+<div class="row"><video class="v" src="hotel.mp4" poster="hotel-poster.jpg" controls playsinline preload="metadata"></video><img src="hotel-1.jpg" alt="Piscine intérieure au coucher du soleil" data-alt-en="Indoor pool at sunset" loading="lazy"><img src="hotel-2.jpg" alt="Transats face à la baie au coucher du soleil" data-alt-en="Sun loungers facing the bay at sunset" loading="lazy"><img src="hotel-3.jpg" alt="Transats et piscine à la lumière dorée" data-alt-en="Sun loungers and pool in golden light" loading="lazy"><img src="hotel-4.jpg" alt="Visiteur devant les grandes baies vitrées de la piscine" data-alt-en="Visitor in front of the pool’s large windows" loading="lazy"><img src="hotel-5.jpg" alt="Coin détente d’une chambre avec vue sur la mer" data-alt-en="Room lounge corner with sea view" loading="lazy"><img src="hotel-6.jpg" alt="Chambre avec grande baie vitrée sur la baie" data-alt-en="Room with a large window over the bay" loading="lazy"></div>
+<p class="hint" data-en="Swipe to explore →">Faites glisser pour découvrir →</p>
+</article></div>
+<div class="panel" id="restaurants" role="tabpanel" aria-labelledby="tab-restaurants"><p data-en="Brunches, afternoon treats, cafés: the plates and atmospheres that make you hungry.">Brunchs, goûters, cafés : les assiettes et les ambiances qui donnent faim.</p><article>
+<h3 data-en="Brunches and afternoon treats">Brunchs et goûters</h3>
+<p data-en="Several venues">Plusieurs adresses</p>
+<div class="row"><video class="l" src="resto-1.mp4" poster="resto-1-poster.jpg" controls playsinline preload="metadata"></video><video class="l" src="resto-2.mp4" poster="resto-2-poster.jpg" controls playsinline preload="metadata"></video><img src="resto-1.jpg" alt="Assiette de brunch avec œuf poché et jambon" data-alt-en="Brunch plate with poached egg and ham" loading="lazy"><img src="resto-2.jpg" alt="Cafés et brioche à la cannelle sur une table orange" data-alt-en="Coffees and cinnamon bun on an orange table" loading="lazy"><img src="resto-3.jpg" alt="Cappuccinos, cookie au chocolat et pain perdu" data-alt-en="Cappuccinos, chocolate cookie and French toast" loading="lazy"><img src="resto-4.jpg" alt="Pause café dans un fauteuil œuf orange" data-alt-en="Coffee break in an orange egg chair" loading="lazy"></div>
+<p class="hint" data-en="Swipe to explore →">Faites glisser pour découvrir →</p>
+</article></div>
+<div class="panel" id="activites" role="tabpanel" aria-labelledby="tab-activites"><p data-en="The activity experienced from the inside, naturally.">L’activité vécue de l’intérieur, avec naturel.</p><article>
+<h3 data-en="Two days on a boat">Deux jours en bateau</h3>
+<p>Cat Ba, Vietnam</p>
+<div class="row"><video class="v" src="video2.mp4" poster="video2.jpg" controls playsinline preload="metadata"></video></div>
+<p class="hint" data-en="Swipe to explore →">Faites glisser pour découvrir →</p>
+</article></div>
+<a class="btn" href="https://www.instagram.com/_justtraveling_/" data-en="See more on Instagram">Voir plus sur Instagram</a>
+</section>
+
+<section id="offres">
+<h2 class="mix" data-en="Images that truly <em>reflect you</em>">Des images qui vous <em>ressemblent</em></h2>
+<p class="lead" data-en="Capturing the moment, highlighting the details of your spaces and your plates. Every project is different: I adapt to your request and your expectations, naturally, for content as close as possible to what your customers will experience.">Figer l’instant, mettre en valeur les détails de vos espaces et de vos assiettes. Chaque projet est différent : je m’adapte à votre demande et à vos attentes, avec naturel, pour des contenus au plus près de ce que vivront vos clients.</p>
+<p class="kinds"><span data-en="Short videos">Shorts vidéo</span><span data-en="Long videos">Vidéos longues</span><span>Photos</span></p>
+</section>
+
+<section id="steps">
+<h2 data-en="Let’s work together">Travaillons ensemble</h2>
+<ol>
+<li data-en="<strong>Tell me about your venue</strong> and the customers you want to attract."><strong>Parlez-moi de votre lieu</strong> et de la clientèle que vous voulez attirer.</li>
+<li data-en="<strong>We define together</strong> the content and the details to highlight."><strong>On définit ensemble</strong> les contenus et les détails à mettre en lumière.</li>
+<li data-en="<strong>I create, you publish</strong> videos and photos ready to share."><strong>Je crée, vous publiez</strong> des vidéos et des photos prêtes à partager.</li>
+</ol>
+<a class="cta" href="#contact" data-en="Write to me">Écrivez-moi</a>
+</section>
+
+<footer id="contact">
+<h2 data-en="Let’s build your project together. Write to me.">Construisons ensemble votre projet. Écrivez-moi.</h2>
+<div class="contact">
+<a href="https://www.instagram.com/_justtraveling_/" target="_blank" rel="noopener">Instagram @_justtraveling_</a>
+<a href="mailto:filmon.alice@gmail.com" data-en="Email me">M’écrire par e-mail</a>
+<p class="mailline"><span id="mailtxt">filmon.alice@gmail.com</span><button type="button" id="copy" data-fr="Copier" data-en="Copy">Copier</button></p>
+<a href="https://wa.me/33684191999" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<p class="legal">© 2026 Just Traveling · <a href="#top" data-en="Back to top">Haut de page</a></p>
+</footer>
+<script>
+(function(){
+var ids=["hotels","restaurants","activites"];
+function show(id){
+  ids.forEach(function(i){
+    document.getElementById(i).hidden=(i!==id);
+    document.getElementById("tab-"+i).setAttribute("aria-selected",i===id?"true":"false");
+  });
+}
+function fromHash(scroll){
+  var id=location.hash.slice(1);
+  if(ids.indexOf(id)<0)return false;
+  show(id);
+  if(scroll)document.getElementById("travaux").scrollIntoView({behavior:"smooth"});
+  return true;
+}
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click",function(){show(b.dataset.tab);});
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    e.preventDefault();
+    var id=a.getAttribute("href").slice(1),t;
+    if(ids.indexOf(id)>=0){show(id);t=document.getElementById("travaux");}
+    else t=document.getElementById(id);
+    if(t)t.scrollIntoView({behavior:"smooth"});
+    try{history.replaceState(null,"",a.getAttribute("href"));}catch(err){}
+  });
+});
+window.addEventListener("hashchange",function(){fromHash(true);});
+if(!fromHash(false))show("hotels");
+var FLAG={fr:'<svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ed2939"/></svg>',en:'<svg viewBox="0 0 60 30" width="28" height="14" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>'};
+var TITLE_FR=document.title,TITLE_EN="@_justtraveling_ | Hotel, restaurant and activity content creation";
+function setLang(l){
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    if(!el.hasAttribute("data-fr"))el.setAttribute("data-fr",el.innerHTML);
+    el.innerHTML=el.getAttribute(l==="en"?"data-en":"data-fr");
+  });
+  document.querySelectorAll("img[data-alt-en]").forEach(function(im){
+    if(!im.hasAttribute("data-alt-fr"))im.setAttribute("data-alt-fr",im.alt);
+    im.alt=im.getAttribute(l==="en"?"data-alt-en":"data-alt-fr");
+  });
+  document.documentElement.lang=l;
+  document.title=l==="en"?TITLE_EN:TITLE_FR;
+  var b=document.getElementById("lang");
+  b.innerHTML=l==="en"?FLAG.fr:FLAG.en;
+  b.setAttribute("aria-label",l==="en"?"Passer en français":"Switch to English");
+  try{localStorage.setItem("lang",l);}catch(e){}
+}
+document.getElementById("lang").addEventListener("click",function(){
+  setLang(document.documentElement.lang==="en"?"fr":"en");
+});
+document.getElementById("copy").addEventListener("click",function(){
+  var btn=this,txt=document.getElementById("mailtxt").textContent;
+  function done(){
+    var en=document.documentElement.lang==="en";
+    btn.textContent=en?"Copied ✓":"Copié ✓";
+    setTimeout(function(){btn.textContent=document.documentElement.lang==="en"?"Copy":"Copier";},1800);
+  }
+  function fallback(){
+    try{
+      var r=document.createRange();r.selectNodeContents(document.getElementById("mailtxt"));
+      var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+      if(document.execCommand("copy"))done();
+    }catch(e){}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}
+  else fallback();
+});
+try{if(localStorage.getItem("lang")==="en")setLang("en");}catch(e){}
+})();
+</script>
+</body>
+</html>
